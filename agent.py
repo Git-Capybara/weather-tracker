@@ -64,3 +64,5 @@ def send_discord(message):
         timeout=30,
     )
     print("Discord status:", result.status_code)
+
+send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
