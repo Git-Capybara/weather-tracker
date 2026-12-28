@@ -67,5 +67,3 @@ else:
     with open("agent_state.json", "w") as file:
         json.dump(state, file, indent=2)
     print("Saved reading:", reading)
-
-send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
