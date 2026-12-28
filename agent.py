@@ -1,5 +1,6 @@
 import json
 import requests
+import os
 try:
     with open("agent_state.json", "r") as file:
         state = json.load(file)
@@ -20,6 +21,19 @@ response = requests.get(
 print("API status:", response.status_code)
 response.raise_for_status()
 data = response.json()
+
+def send_discord(message):
+    url = os.environ.get("DISCORD_WEBHOOK_URL")
+    if not url:
+        print("No webhook set. Would have sent:", message)
+        return
+    result = requests.post(
+        url,
+        json={"content": message},
+        timeout=30,
+    )
+    print("Discord status:", result.status_code)
+
 reading = {
     "time": data["current"]["time"],
     "temp_c": data["current"]["temperature_2m"]
@@ -53,16 +67,5 @@ else:
     with open("agent_state.json", "w") as file:
         json.dump(state, file, indent=2)
     print("Saved reading:", reading)
-def send_discord(message):
-    url = os.environ.get("DISCORD_WEBHOOK_URL")
-    if not url:
-        print("No webhook set. Would have sent:", message)
-        return
-    result = requests.post(
-        url,
-        json={"content": message},
-        timeout=30,
-    )
-    print("Discord status:", result.status_code)
 
 send_discord(f"Test: agent ran, temperature {reading['temp_c']} °C")
