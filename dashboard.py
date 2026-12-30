@@ -16,3 +16,9 @@ if not state["history"]:
     st.stop()
 df = pd.DataFrame(state["history"])
 df["time"] = pd.to_datetime(df["time"])
+latest_time = df["time"].max()
+cutoff = latest_time - pd.Timedelta(hours=24)
+last_24h = df[df["time"] >= cutoff].copy()
+hottest = last_24h.loc[last_24h["temp_c"].idxmax()]
+coldest = last_24h.loc[last_24h["temp_c"].idxmin()]
+st.title('Yellowstone dashboard')
