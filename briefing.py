@@ -21,3 +21,5 @@ r = requests.get(url, timeout=30)
 r.raise_for_status()
 data = r.json()
 tomorrow = {name: values[1] for name, values in data["daily"].items()}
+
+prompt = (f"Write a short briefing for going on a hike in Yellowstone. Include advice for when to hike, what to wear, and what weather to expect. Do not invent information like trail closures or ratings; tell me to check trail conditions locally. Keep the briefing under 120 words. Place: {PLACE}. Plans: {PLANS}. Weather information: {json.dumps(tomorrow)}")
