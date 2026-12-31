@@ -1,14 +1,14 @@
 {
-  "made_at": "Wed Dec 30, 05:37 PM",
-  "date": "2026-12-31",
+  "made_at": "Thu Dec 31, 01:36 PM",
+  "date": "2027-01-01",
   "forecast": {
-    "time": "2026-12-31",
-    "temperature_2m_max": -2.4,
-    "temperature_2m_min": -10.3,
-    "precipitation_probability_max": 88,
-    "wind_speed_10m_max": 28.0
+    "time": "2027-01-01",
+    "temperature_2m_max": 0.1,
+    "temperature_2m_min": -6.7,
+    "precipitation_probability_max": 61,
+    "wind_speed_10m_max": 22.7
   },
-  "briefing": "**Demo mode (no AI model called).** Tomorrow in Yellowstone: high -2.4 \u00b0C, low -10.3 \u00b0C, 88% chance of rain or snow, wind up to 28.0 km/h.",
+  "briefing": "**Demo mode (no AI model called).** Tomorrow in Yellowstone: high 0.1 \u00b0C, low -6.7 \u00b0C, 61% chance of rain or snow, wind up to 22.7 km/h.",
   "source": "demo",
   "timezone": "America/Denver"
 }
